@@ -1,5 +1,7 @@
 import RHCorollaries.Basic
+import RHCorollaries.CertifiedPrimeBounds
 
+-- Core RH & Dirichlet GRH Corollaries (12)
 #print axioms RHCorollaries.riemannZeta_ne_zero_of_half_lt_re
 #print axioms RHCorollaries.riemannZeta_ne_zero_of_pos_of_lt_half
 #print axioms RHCorollaries.riemannZeta_ne_zero_of_re_ne_half
@@ -12,3 +14,12 @@ import RHCorollaries.Basic
 #print axioms RHCorollaries.differentiableAt_logDeriv_entireL_of_half_lt_re
 #print axioms RHCorollaries.differentiableAt_logDeriv_riemannZeta_of_half_lt_re
 #print axioms RHCorollaries.differentiableAt_logDeriv_LFunction_of_half_lt_re
+
+-- Certified Prime Bounds & TauCeti GRH Bridge (7)
+#print axioms RHCorollaries.CertifiedPrimeBounds.tauCeti_dirichletGRH
+#print axioms RHCorollaries.CertifiedPrimeBounds.tauCeti_zeroFreeRightOf_half
+#print axioms RHCorollaries.CertifiedPrimeBounds.tauCeti_dirichletGRH_primitive
+#print axioms RHCorollaries.CertifiedPrimeBounds.pi_sub_logIntegral_eq_theta_remainder
+#print axioms RHCorollaries.CertifiedPrimeBounds.abs_primes_in_Icc_sub_logIntegral_le
+#print axioms RHCorollaries.CertifiedPrimeBounds.abs_primes_in_Icc_sub_logIntegral_lt_of_schoenfeld
+#print axioms RHCorollaries.CertifiedPrimeBounds.unconditional_psi_sub_theta_bound

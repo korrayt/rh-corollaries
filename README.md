@@ -17,11 +17,19 @@ Machine-verified Lean 4 formalizations of classical analytic number theory conse
 7. **`entireL_ne_zero_of_half_lt_re`**: Nonvanishing of `New.entireL χ` on the entire half-plane $\mathrm{Re}(s) > 1/2$ (including $s = 1$).
 8. **`differentiableAt_logDeriv_entireL_of_half_lt_re`**, **`differentiableAt_logDeriv_riemannZeta_of_half_lt_re`**, **`differentiableAt_logDeriv_LFunction_of_half_lt_re`**: Holomorphicity of $\zeta'/\zeta$ and $L'/L$ on $\mathrm{Re}(s) > 1/2$.
 
+## Certified Prime Bounds & TauCeti GRH Bridge ([`RHCorollaries/CertifiedPrimeBounds.lean`](RHCorollaries/CertifiedPrimeBounds.lean))
+
+9. **`tauCeti_dirichletGRH`**, **`tauCeti_zeroFreeRightOf_half`**, **`tauCeti_dirichletGRH_primitive`**: Unconditional discharge of `TauCeti.DirichletGRH` and `TauCeti.ZeroFreeRightOf (1 / 2)` from `Main`, unlocking TauCeti's GRH-conditional API.
+10. **`SchoenfeldPsiBound`**, **`SchoenfeldThetaBound`**, **`SchoenfeldPiBound`**: Formal predicates for Schoenfeld (1976) explicit bounds using `TauCeti.Real.logIntegral` ($\mathrm{Li}(x) = \int_2^x (\ln t)^{-1}\,dt$).
+11. **`pi_sub_logIntegral_eq_theta_remainder`**: Exact remainder identity $\pi(x) - \mathrm{Li}(x) = \frac{\theta(x) - x}{\ln x} + \int_2^x \frac{\theta(t) - t}{t \ln^2 t}\,dt + \frac{2}{\ln 2}$.
+12. **`abs_primes_in_Icc_sub_logIntegral_le`** & **`abs_primes_in_Icc_sub_logIntegral_lt_of_schoenfeld`**: Certified prime count error bounds on arbitrary intervals $[l, u]$.
+13. **`unconditional_psi_sub_theta_bound`**: Explicit bound on $\psi(x) - \theta(x)$ for all $x \ge 0$.
+
 ## Verification (Strict Axiom Gate)
 
 ```bash
 lake build
-python3 scripts/check_axioms.py VerifyCorollaries.lean 12
+python3 scripts/check_axioms.py VerifyCorollaries.lean 19
 ```
 
 `scripts/check_axioms.py` automatically fails with a non-zero exit code if any `sorry` / `sorryAx` or any axiom outside `{propext, Classical.choice, Quot.sound}` is detected.
