@@ -1,2 +1,5 @@
-import RHCorollaries.Basic
-import RHCorollaries.CertifiedPrimeBounds
+module
+
+public import RHCorollaries.Basic
+public import RHCorollaries.CertifiedPrimeBounds
+public import RHCorollaries.SchoenfeldTransfer

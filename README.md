@@ -25,11 +25,21 @@ Machine-verified Lean 4 formalizations of classical analytic number theory conse
 12. **`abs_primes_in_Icc_sub_logIntegral_le`** & **`abs_primes_in_Icc_sub_logIntegral_lt_of_schoenfeld`**: Certified prime count error bounds on arbitrary intervals $[l, u]$.
 13. **`unconditional_psi_sub_theta_bound`**: Explicit bound on $\psi(x) - \theta(x)$ for all $x \ge 0$.
 
+## P1b: Explicit Schoenfeld (1976) Transfer Chain ([`RHCorollaries/SchoenfeldTransfer.lean`](RHCorollaries/SchoenfeldTransfer.lean))
+
+14. **`psi_sub_theta_le_fourteen_sqrt`**: Unconditional explicit bound $\psi(x) - \theta(x) \le 14\sqrt{x}$ for all $x \ge 1$ (via `log_mul_cbrt_le_six_sqrt`).
+15. **`theta_sub_self_lt_of_schoenfeldPsi`**: Zero-loss upper transfer — `SchoenfeldPsiBound` implies $\theta(x) - x < \frac{\sqrt{x}\ln^2 x}{8\pi}$ for all $x \ge 73.2$.
+16. **`abs_theta_sub_self_le_of_psi_bound`** & **`abs_theta_sub_self_lt_of_sharp_psi_bound`**: Explicit two-sided $\psi \to \theta$ transfer and sharp constant absorption once $\ln^2 x > 14/\delta$.
+17. **`abs_primeCounting_sub_logIntegral_le_of_theta_sqrt_log_sq`**: Exact $\ln^2 t$ cancellation in Abel summation — $|\theta(t) - t| \le C\sqrt{t}\ln^2 t$ on $[x_0, x]$ implies
+    $$|\pi(x) - \mathrm{Li}(x)| \le \left|\pi(x_0) - \mathrm{Li}(x_0) - \frac{\theta(x_0) - x_0}{\ln x_0}\right| + C\sqrt{x}\ln x + 2C(\sqrt{x} - \sqrt{x_0}).$$
+18. **`abs_primeCounting_sub_logIntegral_le_of_schoenfeldTheta`** & **`schoenfeldPi_of_sharp_theta_bound`**: Direct $\theta \to (\pi - \mathrm{Li})$ specialization yielding the exact Schoenfeld inequality $|\pi(x) - \mathrm{Li}(x)| < \frac{\sqrt{x}\ln x}{8\pi}$ from any sharp $\theta$-bound with margin $\delta \in (0, 1)$ once $\ln x \ge 4/\delta$.
+19. **`exists_prime_in_Icc_of_schoenfeld`**: Certified prime existence in short intervals $[l, u]$ ($2658 \le l \le u$) whenever $\frac{u - (l - 1)}{\ln u} > \frac{\sqrt{u}\ln u + \sqrt{l-1}\ln(l-1)}{8\pi}$.
+
 ## Verification (Strict Axiom Gate)
 
 ```bash
 lake build
-python3 scripts/check_axioms.py VerifyCorollaries.lean 19
+python3 scripts/check_axioms.py VerifyCorollaries.lean 29
 ```
 
 `scripts/check_axioms.py` automatically fails with a non-zero exit code if any `sorry` / `sorryAx` or any axiom outside `{propext, Classical.choice, Quot.sound}` is detected.

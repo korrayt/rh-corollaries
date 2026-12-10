@@ -1,5 +1,6 @@
 import RHCorollaries.Basic
 import RHCorollaries.CertifiedPrimeBounds
+import RHCorollaries.SchoenfeldTransfer
 
 -- Core RH & Dirichlet GRH Corollaries (12)
 #print axioms RHCorollaries.riemannZeta_ne_zero_of_half_lt_re
@@ -23,3 +24,15 @@ import RHCorollaries.CertifiedPrimeBounds
 #print axioms RHCorollaries.CertifiedPrimeBounds.abs_primes_in_Icc_sub_logIntegral_le
 #print axioms RHCorollaries.CertifiedPrimeBounds.abs_primes_in_Icc_sub_logIntegral_lt_of_schoenfeld
 #print axioms RHCorollaries.CertifiedPrimeBounds.unconditional_psi_sub_theta_bound
+
+-- P1b: Explicit Schoenfeld (1976) Transfer Chain (10)
+#print axioms RHCorollaries.SchoenfeldTransfer.integral_inv_sqrt_eq
+#print axioms RHCorollaries.SchoenfeldTransfer.log_mul_cbrt_le_six_sqrt
+#print axioms RHCorollaries.SchoenfeldTransfer.psi_sub_theta_le_fourteen_sqrt
+#print axioms RHCorollaries.SchoenfeldTransfer.theta_sub_self_lt_of_schoenfeldPsi
+#print axioms RHCorollaries.SchoenfeldTransfer.abs_theta_sub_self_le_of_psi_bound
+#print axioms RHCorollaries.SchoenfeldTransfer.abs_theta_sub_self_lt_of_sharp_psi_bound
+#print axioms RHCorollaries.SchoenfeldTransfer.abs_primeCounting_sub_logIntegral_le_of_theta_sqrt_log_sq
+#print axioms RHCorollaries.SchoenfeldTransfer.abs_primeCounting_sub_logIntegral_le_of_schoenfeldTheta
+#print axioms RHCorollaries.SchoenfeldTransfer.schoenfeldPi_of_sharp_theta_bound
+#print axioms RHCorollaries.SchoenfeldTransfer.exists_prime_in_Icc_of_schoenfeld

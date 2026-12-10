@@ -1,5 +1,7 @@
-import Main
-import Lib.Analytic.EntireLFunction
+module
+
+public import Main
+public import Lib.Analytic.EntireLFunction
 
 /-!
 # Unconditional Corollaries of the Riemann Hypothesis and GRH
@@ -31,6 +33,8 @@ verified `Main` theorems (`riemannHypothesis`, `riemannZeta_eq_zero_re`,
 * `differentiableAt_logDeriv_entireL_of_half_lt_re`: `logDeriv (New.entireL χ)` is holomorphic on
   the entire open half-plane `Re s > 1/2`.
 -/
+
+@[expose] public section
 
 open Complex DirichletCharacter
 
