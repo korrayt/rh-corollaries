@@ -5,3 +5,5 @@
 *.o
 *.trace
 lake-manifest.json
+__pycache__/
+*.pyc
