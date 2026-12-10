@@ -1,0 +1,187 @@
+{
+  "pi_benchmarks": [
+    {
+      "x": 2657,
+      "exact_pi": 384,
+      "certified_lo": 383,
+      "certified_hi": 414,
+      "rel_half_width_pct": 3.889585947302384,
+      "elapsed_ms": 1.31,
+      "contained": true
+    },
+    {
+      "x": 10000,
+      "exact_pi": 1229,
+      "certified_lo": 1209,
+      "certified_hi": 1281,
+      "rel_half_width_pct": 2.891566265060241,
+      "elapsed_ms": 1.1,
+      "contained": true
+    },
+    {
+      "x": 100000,
+      "exact_pi": 9592,
+      "certified_lo": 9484,
+      "certified_hi": 9773,
+      "rel_half_width_pct": 1.5007529729449032,
+      "elapsed_ms": 1.118,
+      "contained": true
+    },
+    {
+      "x": 1000000,
+      "exact_pi": 78498,
+      "certified_lo": 78077,
+      "certified_hi": 79176,
+      "rel_half_width_pct": 0.698873789371268,
+      "elapsed_ms": 1.23,
+      "contained": true
+    },
+    {
+      "x": 10000000,
+      "exact_pi": 664579,
+      "certified_lo": 662890,
+      "certified_hi": 666945,
+      "rel_half_width_pct": 0.30492504709230844,
+      "elapsed_ms": 1.254,
+      "contained": true
+    },
+    {
+      "x": 100000000,
+      "exact_pi": 5761455,
+      "certified_lo": 5754879,
+      "certified_hi": 5769537,
+      "rel_half_width_pct": 0.12719082684970762,
+      "elapsed_ms": 1.344,
+      "contained": true
+    },
+    {
+      "x": 1000000000,
+      "exact_pi": 50847534,
+      "certified_lo": 50823160,
+      "certified_hi": 50875308,
+      "rel_half_width_pct": 0.05127707528494922,
+      "elapsed_ms": 1.415,
+      "contained": true
+    },
+    {
+      "x": 10000000000,
+      "exact_pi": 455052511,
+      "certified_lo": 454963997,
+      "certified_hi": 455147230,
+      "rel_half_width_pct": 0.020133033695671574,
+      "elapsed_ms": 1.443,
+      "contained": true
+    },
+    {
+      "x": 1000000000000,
+      "exact_pi": 37607912018,
+      "certified_lo": 37606850877,
+      "certified_hi": 37609049683,
+      "rel_half_width_pct": 0.00292332603030659,
+      "elapsed_ms": 1.598,
+      "contained": true
+    },
+    {
+      "x": 1000000000000000,
+      "exact_pi": 29844570422669,
+      "certified_lo": 29844528017552,
+      "certified_hi": 29844614933021,
+      "rel_half_width_pct": 0.00014561353154621837,
+      "elapsed_ms": 1.77,
+      "contained": true
+    },
+    {
+      "x": 1000000000000000000,
+      "exact_pi": 24739954287740860,
+      "certified_lo": 24739952660585317,
+      "certified_hi": 24739955958795511,
+      "rel_half_width_pct": 6.6657564373676335e-06,
+      "elapsed_ms": 1.906,
+      "contained": true
+    },
+    {
+      "x": 100000000000000000000,
+      "exact_pi": 2220819602560918840,
+      "certified_lo": 2220819584460273511,
+      "certified_hi": 2220819621107053454,
+      "rel_half_width_pct": 8.250733174604878e-07,
+      "elapsed_ms": 1.976,
+      "contained": true
+    }
+  ],
+  "gap_benchmarks": [
+    {
+      "l": 2658,
+      "certified_u": 2924,
+      "certified_gap_width": 266,
+      "lean_theorem": "RHCorollaries.SchoenfeldTransfer.exists_prime_in_Icc_of_schoenfeld",
+      "elapsed_ms": 3.378,
+      "empirical_primes_in_gap": 38
+    },
+    {
+      "l": 10000,
+      "certified_u": 10694,
+      "certified_gap_width": 694,
+      "lean_theorem": "RHCorollaries.SchoenfeldTransfer.exists_prime_in_Icc_of_schoenfeld",
+      "elapsed_ms": 1.677,
+      "empirical_primes_in_gap": 75
+    },
+    {
+      "l": 1000000,
+      "certified_u": 1015271,
+      "certified_gap_width": 15271,
+      "lean_theorem": "RHCorollaries.SchoenfeldTransfer.exists_prime_in_Icc_of_schoenfeld",
+      "elapsed_ms": 2.233,
+      "empirical_primes_in_gap": 1129
+    },
+    {
+      "l": 1000000000,
+      "certified_u": 1001081079,
+      "certified_gap_width": 1081079,
+      "lean_theorem": "RHCorollaries.SchoenfeldTransfer.exists_prime_in_Icc_of_schoenfeld",
+      "elapsed_ms": 2.426
+    },
+    {
+      "l": 1000000000000,
+      "certified_u": 1000060756400,
+      "certified_gap_width": 60756400,
+      "lean_theorem": "RHCorollaries.SchoenfeldTransfer.exists_prime_in_Icc_of_schoenfeld",
+      "elapsed_ms": 1.996
+    },
+    {
+      "l": 1000000000000000000,
+      "certified_u": 1000000136699378660,
+      "certified_gap_width": 136699378660,
+      "lean_theorem": "RHCorollaries.SchoenfeldTransfer.exists_prime_in_Icc_of_schoenfeld",
+      "elapsed_ms": 2.246
+    }
+  ],
+  "interval_benchmarks": [
+    {
+      "l": 10000,
+      "u": 100000,
+      "count_lo": 8203,
+      "count_hi": 8565,
+      "prime_guaranteed": true,
+      "elapsed_ms": 1.089,
+      "exact_count": 8363
+    },
+    {
+      "l": 100000,
+      "u": 1000000,
+      "count_lo": 68304,
+      "count_hi": 69692,
+      "prime_guaranteed": true,
+      "elapsed_ms": 1.203,
+      "exact_count": 68906
+    },
+    {
+      "l": 1000000000000,
+      "u": 1001000000000,
+      "count_lo": 33991157,
+      "count_hi": 38389948,
+      "prime_guaranteed": true,
+      "elapsed_ms": 1.346
+    }
+  ]
+}

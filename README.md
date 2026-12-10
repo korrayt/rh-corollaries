@@ -35,11 +35,35 @@ Machine-verified Lean 4 formalizations of classical analytic number theory conse
 18. **`abs_primeCounting_sub_logIntegral_le_of_schoenfeldTheta`** & **`schoenfeldPi_of_sharp_theta_bound`**: Direct $\theta \to (\pi - \mathrm{Li})$ specialization yielding the exact Schoenfeld inequality $|\pi(x) - \mathrm{Li}(x)| < \frac{\sqrt{x}\ln x}{8\pi}$ from any sharp $\theta$-bound with margin $\delta \in (0, 1)$ once $\ln x \ge 4/\delta$.
 19. **`exists_prime_in_Icc_of_schoenfeld`**: Certified prime existence in short intervals $[l, u]$ ($2658 \le l \le u$) whenever $\frac{u - (l - 1)}{\ln u} > \frac{\sqrt{u}\ln u + \sqrt{l-1}\ln(l-1)}{8\pi}$.
 
-## Verification (Strict Axiom Gate)
+## P2: Certified Prime Bounds Computation Engine ([`engine/certified_prime_engine.py`](engine/certified_prime_engine.py))
+
+Zero-dependency Python 3 engine using **80-digit directed-rounding `decimal` interval arithmetic** (`ROUND_FLOOR` / `ROUND_CEILING`) and the monotone positive-term series for `TauCeti.Real.logIntegral` ($\mathrm{Li}(b) - \mathrm{Li}(a) = \ln(\ln b / \ln a) + \sum_{k=1}^{\infty} \frac{\ln^k b - \ln^k a}{k\cdot k!}$) with a rigorous geometric tail bound, cross-validated against independent Darboux sums:
+
+```bash
+# Certified enclosure for pi(10^12)
+python3 engine/certified_prime_engine.py count 1000000000000
+
+# Certified prime count in [l, u]
+python3 engine/certified_prime_engine.py interval 1000000000000 1001000000000
+
+# Smallest certified u >= l guaranteed to contain a prime
+python3 engine/certified_prime_engine.py gap 1000000000000
+
+# Run unit tests (8 tests) & benchmark suite (2657 up to 10^20)
+python3 tests/test_certified_engine.py
+python3 benchmarks/run_benchmarks.py
+```
+
+Highlights from [`benchmarks/BENCHMARK_REPORT.md`](benchmarks/BENCHMARK_REPORT.md):
+- **100% containment** against exact published $\pi(x)$ values from $x = 2657$ up to $x = 10^{20}$ (`0.00000083%` relative half-width at $10^{20}$ in **`1.98 ms`**).
+- Certified short-interval prime guarantees computed in **`~1–3 ms`** up to $l = 10^{18}$.
+
+## Verification (Strict Axiom Gate + Engine Tests)
 
 ```bash
 lake build
 python3 scripts/check_axioms.py VerifyCorollaries.lean 29
+python3 tests/test_certified_engine.py
 ```
 
 `scripts/check_axioms.py` automatically fails with a non-zero exit code if any `sorry` / `sorryAx` or any axiom outside `{propext, Classical.choice, Quot.sound}` is detected.
