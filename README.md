@@ -1,24 +1,36 @@
-# RHCorollaries — Unconditional Corollaries of the Riemann Hypothesis & GRH in Lean 4
+# RHCorollaries — Formalized Unconditional Corollaries of RH & Dirichlet GRH in Lean 4
 
-Machine-verified unconditional consequences derived directly from `leanprover-community/riemann-hypothesis` (`Main`), using **zero `sorry`** and strictly Lean's 3 standard axioms (`[propext, Classical.choice, Quot.sound]`).
+Machine-verified Lean 4 formalizations of classical analytic number theory consequences derived directly from `leanprover-community/riemann-hypothesis` (`Main`), using **zero `sorry`** and strictly Lean's 3 standard axioms (`[propext, Classical.choice, Quot.sound]`).
 
-## Proved Unconditional Theorems ([`RHCorollaries/Basic.lean`](RHCorollaries/Basic.lean))
+> **Scope & Academic Note:**
+> - Here **GRH** refers specifically to the Generalized Riemann Hypothesis for **Dirichlet $L$-functions** $L(\chi, s)$ (not general automorphic $L$-functions).
+> - The theorems below are **formalizations of well-known classical consequences** of RH and Dirichlet GRH (such as the absence of Landau–Siegel zeros and the holomorphicity of $\zeta'/\zeta$ and $L'/L$ on $\mathrm{Re}(s) > 1/2$), not new mathematical discoveries.
+
+## Formalized Unconditional Theorems ([`RHCorollaries/Basic.lean`](RHCorollaries/Basic.lean))
 
 1. **`riemannZeta_ne_zero_of_half_lt_re`**: $\zeta(s) \neq 0$ for all $\mathrm{Re}(s) > 1/2$, $s \neq 1$.
 2. **`riemannZeta_ne_zero_of_pos_of_lt_half`**: $\zeta(s) \neq 0$ for $0 < \mathrm{Re}(s) < 1/2$.
 3. **`riemannZeta_ne_zero_of_re_ne_half`**: $\zeta(s) \neq 0$ in the critical strip off $\mathrm{Re}(s) = 1/2$.
 4. **`riemannZeta_eq_zero_imp_trivial_or_re_half`**: Complete classification of all zeros of $\zeta(s)$ ($s \neq 1$).
 5. **`LFunction_ne_zero_of_pos_of_lt_half`** & **`LFunction_ne_zero_of_re_ne_half`**: Zero-free critical strip off $\mathrm{Re}(s) = 1/2$ for every Dirichlet $L$-function.
-6. **`no_siegel_zero`** & **`no_real_zero_off_half`**: **Unconditional absence of Landau–Siegel zeros** for all moduli $N \ge 1$ and all Dirichlet characters $\chi$.
+6. **`no_siegel_zero`** & **`no_real_zero_off_half`**: Absence of Landau–Siegel zeros for all moduli $N \ge 1$ and all Dirichlet characters $\chi$.
 7. **`entireL_ne_zero_of_half_lt_re`**: Nonvanishing of `New.entireL χ` on the entire half-plane $\mathrm{Re}(s) > 1/2$ (including $s = 1$).
-8. **`differentiableAt_logDeriv_entireL_of_half_lt_re`**, **`differentiableAt_logDeriv_riemannZeta_of_half_lt_re`**, **`differentiableAt_logDeriv_LFunction_of_half_lt_re`**: Unconditional holomorphicity of $\zeta'/\zeta$ and $L'/L$ on $\mathrm{Re}(s) > 1/2$.
+8. **`differentiableAt_logDeriv_entireL_of_half_lt_re`**, **`differentiableAt_logDeriv_riemannZeta_of_half_lt_re`**, **`differentiableAt_logDeriv_LFunction_of_half_lt_re`**: Holomorphicity of $\zeta'/\zeta$ and $L'/L$ on $\mathrm{Re}(s) > 1/2$.
 
-## Verification
+## Verification (Strict Axiom Gate)
 
 ```bash
 lake build
-lake env lean VerifyCorollaries.lean
+python3 scripts/check_axioms.py VerifyCorollaries.lean 12
 ```
+
+`scripts/check_axioms.py` automatically fails with a non-zero exit code if any `sorry` / `sorryAx` or any axiom outside `{propext, Classical.choice, Quot.sound}` is detected.
+
+## Next Research Milestone (P1 — Certified Prime Bounds)
+
+- **Schoenfeld (1976) explicit bound** under RH:
+  $$|\pi(x) - \mathrm{li}(x)| < \frac{\sqrt{x}\ln x}{8\pi} \quad (x \ge 2657)$$
+- Followed by explicit bounds in arithmetic progressions, deterministic Miller–Rabin primality, and prime gap bounds.
 
 ## License
 
