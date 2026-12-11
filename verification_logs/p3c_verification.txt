@@ -1,0 +1,143 @@
+=== P3c PACKAGING, CLI, DASHBOARD & FULL REGRESSION VERIFICATION (2026-12-12 01:56:54 +03:00) ===
+Branch: feat/p3c-packaging-web
+
+--- 1. Editable Package Install (pip install --no-deps -e .) ---
+Obtaining file:///E:/rh-corollaries-p3a
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: rh-corollaries
+  Building editable for rh-corollaries (pyproject.toml): started
+  Building editable for rh-corollaries (pyproject.toml): finished with status 'done'
+  Created wheel for rh-corollaries: filename=rh_corollaries-0.3.0-0.editable-py3-none-any.whl size=11060 sha256=35601ac5994a1e52495970004dc3eaf980cd80f86ba94e830b6349f669981786
+  Stored in directory: C:\Users\Koray Tasan\AppData\Local\Temp\pip-ephem-wheel-cache-8vh12uc9\wheels\b2\20\2d\59970a20bbd0cc1d13ec4eaed7cc348e8b15ab0904b7cd1d1d
+Successfully built rh-corollaries
+Installing collected packages: rh-corollaries
+Successfully installed rh-corollaries-0.3.0
+pip : 
+At line:7 char:11
++ $pipOut = pip install --no-deps -e . 2>&1
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+EXIT_CODE: 0
+
+--- 2. Installed rh-prime Entrypoint Smoke Test ---
+{
+  "n": 561,
+  "is_prime": false,
+  "witness": 2,
+  "bases_tested": 1,
+  "bach_bound_upper": 81,
+  "max_base_checked": 2,
+  "certification_status": "unconditional_composite_witness",
+  "lean_foundation": "RHCorollaries.MillerRabin.isStrongProbablePrime_of_prime (contrapositive)",
+  "elapsed_ms": 0.546
+}
+
+RH_PRIME_EXIT: 0
+
+--- 3. Full Regression Suite (25/25 tests across 4 suites) ---
+
+>> Running tests/test_certified_engine.py
+python : test_certified_interval_containment (__main__.TestCertifiedPrimeEngine.test_certified_interval_containment) ..
+. ok
+At line:23 char:8
++   $o = python $tf 2>&1
++        ~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_certified_...ainment) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_certified_min_prime_gap_actually_contains_prime (__main__.TestCertifiedPrimeEngine.test_certified_min_prime_gap_ac
+tually_contains_prime) ... ok
+test_certified_pi_containment_up_to_1e20 (__main__.TestCertifiedPrimeEngine.test_certified_pi_containment_up_to_1e20) .
+.. ok
+test_exact_sieve_matches_published (__main__.TestCertifiedPrimeEngine.test_exact_sieve_matches_published) ... ok
+test_ln_enclosure_monotone (__main__.TestCertifiedPrimeEngine.test_ln_enclosure_monotone) ... ok
+test_log_integral_additivity (__main__.TestCertifiedPrimeEngine.test_log_integral_additivity) ... ok
+test_series_matches_independent_darboux (__main__.TestCertifiedPrimeEngine.test_series_matches_independent_darboux) ...
+ ok
+test_sqrt_enclosure_invariants (__main__.TestCertifiedPrimeEngine.test_sqrt_enclosure_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.255s
+
+OK
+
+EXIT_CODE: 0
+
+>> Running tests/test_miller_rabin.py
+python : test_bach_bound_outward_rounding (__main__.TestMillerRabinP3a.test_bach_bound_outward_rounding) ... ok
+At line:23 char:8
++   $o = python $tf 2>&1
++        ~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_bach_bound...ounding) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_carmichael_numbers (__main__.TestMillerRabinP3a.test_carmichael_numbers) ... ok
+test_exhaustive_small_integers (__main__.TestMillerRabinP3a.test_exhaustive_small_integers) ... ok
+test_exp_and_ln_self_certification (__main__.TestMillerRabinP3a.test_exp_and_ln_self_certification) ... ok
+test_large_primes_and_large_composites (__main__.TestMillerRabinP3a.test_large_primes_and_large_composites) ... ok
+test_strong_pseudoprimes_to_consecutive_prime_bases (__main__.TestMillerRabinP3a.test_strong_pseudoprimes_to_consecutiv
+e_prime_bases) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.304s
+
+OK
+
+EXIT_CODE: 0
+
+>> Running tests/test_arithmetic_progressions.py
+python : test_euler_totient_and_fourth_root (__main__.TestArithmeticProgressionsP3b.test_euler_totient_and_fourth_root)
+ ... ok
+At line:23 char:8
++   $o = python $tf 2>&1
++        ~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_euler_toti...th_root) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_exact_interval_containment (__main__.TestArithmeticProgressionsP3b.test_exact_interval_containment) ... ok
+test_exact_sieve_containment_multiple_moduli_up_to_1e6 (__main__.TestArithmeticProgressionsP3b.test_exact_sieve_contain
+ment_multiple_moduli_up_to_1e6) ... ok
+test_high_scale_tightness_up_to_1e20 (__main__.TestArithmeticProgressionsP3b.test_high_scale_tightness_up_to_1e20) ... 
+ok
+test_input_validation (__main__.TestArithmeticProgressionsP3b.test_input_validation) ... ok
+test_ntt_friendly_prime_certification_and_discovery (__main__.TestArithmeticProgressionsP3b.test_ntt_friendly_prime_cer
+tification_and_discovery) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.647s
+
+OK
+
+EXIT_CODE: 0
+
+>> Running tests/test_cli_and_assurance_chain.py
+python : test_ap_and_ntt_cli (__main__.TestCLIChainP3c.test_ap_and_ntt_cli) ... ok
+At line:23 char:8
++   $o = python $tf 2>&1
++        ~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_ap_and_ntt...ntt_cli) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_audit_chain_cli (__main__.TestCLIChainP3c.test_audit_chain_cli) ... ok
+test_count_and_interval_cli (__main__.TestCLIChainP3c.test_count_and_interval_cli) ... ok
+test_dashboard_html_integrity (__main__.TestCLIChainP3c.test_dashboard_html_integrity) ... ok
+test_is_prime_cli (__main__.TestCLIChainP3c.test_is_prime_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.038s
+
+OK
+
+EXIT_CODE: 0

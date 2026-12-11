@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rh-corollaries"
+version = "0.3.0"
+description = "Lean 4-grounded certified prime bounds, deterministic Miller-Rabin (Bach + Dirichlet GRH), and arithmetic progression / NTT prime synthesis engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Koray Tasan" }
+]
+keywords = ["riemann-hypothesis", "dirichlet-grh", "lean4", "number-theory", "primality", "ntt-primes", "interval-arithmetic"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+rh-prime = "engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["engine*"]
