@@ -2,6 +2,7 @@ import RHCorollaries.Basic
 import RHCorollaries.CertifiedPrimeBounds
 import RHCorollaries.SchoenfeldTransfer
 import RHCorollaries.MillerRabin
+import RHCorollaries.ArithmeticProgressions
 
 -- Core RH & Dirichlet GRH Corollaries (12)
 #print axioms RHCorollaries.riemannZeta_ne_zero_of_half_lt_re
@@ -46,3 +47,14 @@ import RHCorollaries.MillerRabin
 #print axioms RHCorollaries.MillerRabin.exists_proper_subgroup_containing_strongLiars
 #print axioms RHCorollaries.MillerRabin.exists_nonprincipal_dirichletChar_eq_one_on_strongLiars
 #print axioms RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach
+
+-- P3b: Primes in Arithmetic Progressions, GRH Analytic Continuation & NTT Primes (9)
+#print axioms RHCorollaries.CertifiedPrimeBounds.continuousOn_LFunctionResidueClassAux_of_half_lt_re
+#print axioms RHCorollaries.CertifiedPrimeBounds.no_siegel_zero_all_chars_mod
+#print axioms RHCorollaries.ArithmeticProgressions.primesInAP_Icc_eq_sub
+#print axioms RHCorollaries.ArithmeticProgressions.continuousOn_LFunctionResidueClassAux_of_dirichletGRH
+#print axioms RHCorollaries.ArithmeticProgressions.no_siegel_zero_of_dirichletGRH
+#print axioms RHCorollaries.ArithmeticProgressions.residueClass_prime_orthogonality
+#print axioms RHCorollaries.ArithmeticProgressions.abs_primesInAP_Icc_sub_logIntegral_div_totient_lt
+#print axioms RHCorollaries.ArithmeticProgressions.exists_prime_in_AP_Icc_of_bound
+#print axioms RHCorollaries.ArithmeticProgressions.exists_ntt_prime_in_Icc_of_bound

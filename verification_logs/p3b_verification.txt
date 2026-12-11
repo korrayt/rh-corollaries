@@ -1,0 +1,79 @@
+=== P3b VERIFICATION LOG (2026-12-12 01:52:41 +03:00) ===
+Branch: feat/p3b-arithmetic-progressions
+
+--- 1. lake build RHCorollaries (with P3b unconditional GRH bridges) ---
+✔ [29905/29907] Built RHCorollaries.CertifiedPrimeBounds (10s)
+Build completed successfully (29907 jobs).
+
+EXIT_CODE: 0
+
+--- 2. Strict Axiom Audit: VerifyArithmeticProgressions.lean (7/7) ---
+'RHCorollaries.ArithmeticProgressions.primesInAP_Icc_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.ArithmeticProgressions.continuousOn_LFunctionResidueClassAux_of_dirichletGRH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.ArithmeticProgressions.no_siegel_zero_of_dirichletGRH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.ArithmeticProgressions.residueClass_prime_orthogonality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.ArithmeticProgressions.abs_primesInAP_Icc_sub_logIntegral_div_totient_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.ArithmeticProgressions.exists_prime_in_AP_Icc_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.ArithmeticProgressions.exists_ntt_prime_in_Icc_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: Verified 7 declaration(s) in VerifyArithmeticProgressions.lean; only standard axioms ['Classical.choice', 'Quot.sound', 'propext'] used.
+
+EXIT_CODE: 0
+
+
+--- 3. P3b Arithmetic Progressions & NTT Unit Tests ---
+python : test_euler_totient_and_fourth_root (__main__.TestArithmeticProgressionsP3b.test_euler_totient_and_fourth_root)
+ ... ok
+At line:3 char:9
++ $tOut = python tests/test_arithmetic_progressions.py 2>&1
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_euler_toti...th_root) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_exact_interval_containment (__main__.TestArithmeticProgressionsP3b.test_exact_interval_containment) ... ok
+test_exact_sieve_containment_multiple_moduli_up_to_1e6 (__main__.TestArithmeticProgressionsP3b.test_exact_sieve_contain
+ment_multiple_moduli_up_to_1e6) ... ok
+test_high_scale_tightness_up_to_1e20 (__main__.TestArithmeticProgressionsP3b.test_high_scale_tightness_up_to_1e20) ... 
+ok
+test_input_validation (__main__.TestArithmeticProgressionsP3b.test_input_validation) ... ok
+test_ntt_friendly_prime_certification_and_discovery (__main__.TestArithmeticProgressionsP3b.test_ntt_friendly_prime_cer
+tification_and_discovery) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.294s
+
+OK
+EXIT_CODE: 0
+
+--- 4. P3b Independent Benchmark ---
+=== P3b BENCHMARK: EXACT SIEVE VS CERTIFIED AP ENCLOSURE ===
+  q=  4 a= 1 x=   100000 | exact=   4783 (  8.05ms) | cert=[0, 40020] ( 6.26ms)
+  q=  4 a= 3 x=  1000000 | exact=  39322 ( 88.36ms) | cert=[0, 112506] ( 8.48ms)
+  q= 16 a= 1 x=  1000000 | exact=   9761 ( 82.69ms) | cert=[0, 92349] (10.19ms)
+  q=100 a=37 x=  1000000 | exact=   1973 ( 84.50ms) | cert=[0, 98352] ( 6.51ms)
+
+=== P3b BENCHMARK: HIGH-SCALE CERTIFIED AP ENCLOSURES (CONDITIONAL EHP2022 + LEAN GRH) ===
+  q=   4 a= 1 x=        100000000000000 | rel_half_width=  0.011764% ( 8.42ms)
+  q=   4 a= 3 x=    1000000000000000000 | rel_half_width=  0.000138% ( 7.55ms)
+  q= 256 a= 1 x=  100000000000000000000 | rel_half_width=  0.001014% ( 8.80ms)
+  q=1024 a= 1 x=10000000000000000000000 | rel_half_width=  0.000450% ( 7.96ms)
+
+=== P3b BENCHMARK: CRYPTOGRAPHIC / ZK-SNARK NTT-FRIENDLY PRIMES ===
+  m=12 (q=2^12) 48-bit | guaranteed=True width=38482906972160 found_prime=140737488486401 (466.07ms)
+  m=16 (q=2^16) 64-bit | guaranteed=True width=180143985094819840 found_prime=9223372036855103489 (574.35ms)
+  m=20 (q=2^20) 64-bit | guaranteed=True width=3332663724254167040 found_prime=9223372036863164417 (682.94ms)
+  m=24 (q=2^24) 96-bit | guaranteed=True width=4495692891691902243438592 found_prime=None (679.17ms)
+
+Saved JSON report -> E:\rh-corollaries-p3a\verification_logs\p3b_benchmark.json
+EXIT_CODE: 0

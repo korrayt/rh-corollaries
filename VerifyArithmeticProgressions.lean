@@ -1,0 +1,10 @@
+import RHCorollaries.ArithmeticProgressions
+
+-- P3b: Primes in Arithmetic Progressions, GRH Analytic Continuation & NTT Primes (7 theorems)
+#print axioms RHCorollaries.ArithmeticProgressions.primesInAP_Icc_eq_sub
+#print axioms RHCorollaries.ArithmeticProgressions.continuousOn_LFunctionResidueClassAux_of_dirichletGRH
+#print axioms RHCorollaries.ArithmeticProgressions.no_siegel_zero_of_dirichletGRH
+#print axioms RHCorollaries.ArithmeticProgressions.residueClass_prime_orthogonality
+#print axioms RHCorollaries.ArithmeticProgressions.abs_primesInAP_Icc_sub_logIntegral_div_totient_lt
+#print axioms RHCorollaries.ArithmeticProgressions.exists_prime_in_AP_Icc_of_bound
+#print axioms RHCorollaries.ArithmeticProgressions.exists_ntt_prime_in_Icc_of_bound

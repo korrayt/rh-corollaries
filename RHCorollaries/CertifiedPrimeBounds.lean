@@ -4,6 +4,7 @@ public import Main
 public import RHCorollaries.Basic
 public import RHCorollaries.SchoenfeldTransfer
 public import RHCorollaries.MillerRabin
+public import RHCorollaries.ArithmeticProgressions
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.GRH
 
 /-!
@@ -82,5 +83,25 @@ theorem prime_iff_isStrongProbablePrime_of_bach_unconditional_grh
         RHCorollaries.MillerRabin.IsStrongProbablePrime n a :=
   RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach hBach hn hodd
     (fun χ ↦ tauCeti_dirichletGRH χ)
+
+/-- **P3b Unconditional GRH Analytic Continuation for Primes in Arithmetic Progressions:**
+For every modulus `q ≥ 1` and every residue class `a : ZMod q`, Mathlib's auxiliary function
+`ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux a` is unconditionally continuous on
+the entire half-plane `{s : ℂ | 1 / 2 < s.re}` (upgrading Mathlib's `{s | 1 ≤ s.re}`). -/
+theorem continuousOn_LFunctionResidueClassAux_of_half_lt_re
+    {q : ℕ} [NeZero q] (a : ZMod q) :
+    ContinuousOn (ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux a)
+      {s : ℂ | (1 / 2 : ℝ) < s.re} :=
+  RHCorollaries.ArithmeticProgressions.continuousOn_LFunctionResidueClassAux_of_dirichletGRH
+    a (fun χ ↦ tauCeti_dirichletGRH χ)
+
+/-- **P3b Unconditional Simultaneous Siegel-Zero Elimination mod `q`:**
+For every modulus `q ≥ 1`, no Dirichlet `L`-function `L(σ, χ)` mod `q` vanishes on `(1/2, 1)`. -/
+theorem no_siegel_zero_all_chars_mod
+    {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {σ : ℝ}
+    (hlo : (1 / 2 : ℝ) < σ) (hhi : σ < 1) :
+    χ.LFunction (σ : ℂ) ≠ 0 :=
+  RHCorollaries.ArithmeticProgressions.no_siegel_zero_of_dirichletGRH
+    (fun η ↦ tauCeti_dirichletGRH η) χ hlo hhi
 
 end RHCorollaries.CertifiedPrimeBounds

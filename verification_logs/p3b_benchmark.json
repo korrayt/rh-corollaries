@@ -1,0 +1,169 @@
+{
+  "benchmark": "p3b_arithmetic_progressions_and_ntt",
+  "exact_sieve_vs_certified": [
+    {
+      "q": 4,
+      "a": 1,
+      "x": 100000,
+      "exact_pi_ap": 4783,
+      "exact_sieve_ms": 8.052,
+      "cert_lower": 0,
+      "cert_upper": 40020,
+      "cert_ms": 6.256,
+      "contained": true,
+      "category": "EXACT_SIEVE_VS_CONDITIONAL_EHP2022"
+    },
+    {
+      "q": 4,
+      "a": 3,
+      "x": 1000000,
+      "exact_pi_ap": 39322,
+      "exact_sieve_ms": 88.36,
+      "cert_lower": 0,
+      "cert_upper": 112506,
+      "cert_ms": 8.482,
+      "contained": true,
+      "category": "EXACT_SIEVE_VS_CONDITIONAL_EHP2022"
+    },
+    {
+      "q": 16,
+      "a": 1,
+      "x": 1000000,
+      "exact_pi_ap": 9761,
+      "exact_sieve_ms": 82.686,
+      "cert_lower": 0,
+      "cert_upper": 92349,
+      "cert_ms": 10.189,
+      "contained": true,
+      "category": "EXACT_SIEVE_VS_CONDITIONAL_EHP2022"
+    },
+    {
+      "q": 100,
+      "a": 37,
+      "x": 1000000,
+      "exact_pi_ap": 1973,
+      "exact_sieve_ms": 84.499,
+      "cert_lower": 0,
+      "cert_upper": 98352,
+      "cert_ms": 6.51,
+      "contained": true,
+      "category": "EXACT_SIEVE_VS_CONDITIONAL_EHP2022"
+    }
+  ],
+  "high_scale_certified_enclosures": [
+    {
+      "q": 4,
+      "a": 1,
+      "x": "100000000000000",
+      "phi_q": 2,
+      "cert_lower": 1602282513368,
+      "cert_upper": 1602659552323,
+      "rel_half_width_pct": 0.0117643,
+      "cert_ms": 8.416,
+      "category": "CONDITIONAL_EHP2022_PLUS_LEAN_GRH"
+    },
+    {
+      "q": 4,
+      "a": 3,
+      "x": "1000000000000000000",
+      "phi_q": 2,
+      "cert_lower": 12369960076043779,
+      "cert_upper": 12369994233646636,
+      "rel_half_width_pct": 0.00013807,
+      "cert_ms": 7.553,
+      "category": "CONDITIONAL_EHP2022_PLUS_LEAN_GRH"
+    },
+    {
+      "q": 256,
+      "a": 1,
+      "x": "100000000000000000000",
+      "phi_q": 128,
+      "cert_lower": 17349977162263984,
+      "cert_upper": 17350329131230758,
+      "rel_half_width_pct": 0.00101431,
+      "cert_ms": 8.8,
+      "category": "CONDITIONAL_EHP2022_PLUS_LEAN_GRH"
+    },
+    {
+      "q": 1024,
+      "a": 1,
+      "x": "10000000000000000000000",
+      "phi_q": 512,
+      "cert_lower": 393489021971795090,
+      "cert_upper": 393492566665893431,
+      "rel_half_width_pct": 0.00045042,
+      "cert_ms": 7.957,
+      "category": "CONDITIONAL_EHP2022_PLUS_LEAN_GRH"
+    }
+  ],
+  "ntt_prime_certificates": [
+    {
+      "m": 12,
+      "modulus_q": 4096,
+      "phi_q": 2048,
+      "target_bits": 48,
+      "guaranteed_interval_low": 140737488355328,
+      "guaranteed_interval_high": 179220395327488,
+      "interval_existence_guaranteed": true,
+      "found_prime": 140737488486401,
+      "found_prime_mod_q": 1,
+      "miller_rabin_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "miller_rabin_bases_tested": 2122,
+      "bound_source": "Ernvall-Hytonen & Palojarvi (2022) Theorem (arXiv:2003.01925v4)",
+      "certification_status": "conditional_on_ErnvallHytonenPalojarvi_2022_constants (Dirichlet GRH + interval prime existence transfer proved in Lean 4)",
+      "lean_foundation": "RHCorollaries.ArithmeticProgressions.exists_ntt_prime_in_Icc_of_bound",
+      "elapsed_ms": 466.072
+    },
+    {
+      "m": 16,
+      "modulus_q": 65536,
+      "phi_q": 32768,
+      "target_bits": 64,
+      "guaranteed_interval_low": 9223372036854775808,
+      "guaranteed_interval_high": 9403516021949595648,
+      "interval_existence_guaranteed": true,
+      "found_prime": 9223372036855103489,
+      "found_prime_mod_q": 1,
+      "miller_rabin_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "miller_rabin_bases_tested": 3813,
+      "bound_source": "Ernvall-Hytonen & Palojarvi (2022) Theorem (arXiv:2003.01925v4)",
+      "certification_status": "conditional_on_ErnvallHytonenPalojarvi_2022_constants (Dirichlet GRH + interval prime existence transfer proved in Lean 4)",
+      "lean_foundation": "RHCorollaries.ArithmeticProgressions.exists_ntt_prime_in_Icc_of_bound",
+      "elapsed_ms": 574.352
+    },
+    {
+      "m": 20,
+      "modulus_q": 1048576,
+      "phi_q": 524288,
+      "target_bits": 64,
+      "guaranteed_interval_low": 9223372036854775808,
+      "guaranteed_interval_high": 12556035761108942848,
+      "interval_existence_guaranteed": true,
+      "found_prime": 9223372036863164417,
+      "found_prime_mod_q": 1,
+      "miller_rabin_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "miller_rabin_bases_tested": 3813,
+      "bound_source": "Ernvall-Hytonen & Palojarvi (2022) Theorem (arXiv:2003.01925v4)",
+      "certification_status": "conditional_on_ErnvallHytonenPalojarvi_2022_constants (Dirichlet GRH + interval prime existence transfer proved in Lean 4)",
+      "lean_foundation": "RHCorollaries.ArithmeticProgressions.exists_ntt_prime_in_Icc_of_bound",
+      "elapsed_ms": 682.944
+    },
+    {
+      "m": 24,
+      "modulus_q": 16777216,
+      "phi_q": 8388608,
+      "target_bits": 96,
+      "guaranteed_interval_low": 39614081257132168796771975168,
+      "guaranteed_interval_high": 39618576950023860699015413760,
+      "interval_existence_guaranteed": true,
+      "found_prime": null,
+      "found_prime_mod_q": null,
+      "miller_rabin_status": null,
+      "miller_rabin_bases_tested": null,
+      "bound_source": "Ernvall-Hytonen & Palojarvi (2022) Theorem (arXiv:2003.01925v4)",
+      "certification_status": "conditional_on_ErnvallHytonenPalojarvi_2022_constants (Dirichlet GRH + interval prime existence transfer proved in Lean 4)",
+      "lean_foundation": "RHCorollaries.ArithmeticProgressions.exists_ntt_prime_in_Icc_of_bound",
+      "elapsed_ms": 679.172
+    }
+  ]
+}
