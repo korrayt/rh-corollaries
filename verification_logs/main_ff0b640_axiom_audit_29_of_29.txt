@@ -1,0 +1,91 @@
+=== 1. CHECK DRIVE FOLDER ===
+E1212 01:02:25.825456       1 netbox_utils.go:65] failed to load plugin auth config for gsheets: failed to translate plugin auth config C:\Users\Koray Tasan\.gemini\config\plugins\gsheets\auth.json: invalid auth.json: invalid character '\ufeff' looking for beginning of value
+NOT FOUND YET: CHATGPT_RESEARCH_LOG.md (clean no-op verified)
+=== 2. CHECK REPOS & GH ===
+ff0b640 chore: ignore __pycache__ and remove tracked .pyc file
+0a67d7c feat(P2): add 80-digit directed-rounding Certified Prime Bounds Engine, 8 unit tests, and empirical benchmarks up to 10^20 (<2ms)
+7b15d88 feat(P1b): add SchoenfeldTransfer.lean (psi-theta<=14sqrt(x), exact ln^2 cancellation theta->pi-Li transfer, short-interval prime existence; 29 verified decls)
+b80f76f ci: add strict automated axiom gate (check_axioms.py) enforcing standard axioms and zero sorry
+4adad91 feat(RHLibs): expand to 8 verified modules (+GLn, GaloisCohomology/Tate, DiscreteSeries/Haar), add CI, TauCeti audit, and 807-file interactive proof explorer
+b8d8e0b feat(RHLibs): add Kisin Charts/Bicommutant, Shimura ComplexTheta/DimensionFormula, and SiegelWeil AdelicBase with VerifyAll
+completed	failure	ci: add strict automated axiom gate (check_axioms.py) enforcing stand…	Lean 4 CI (RHLibs)	main	push	48647794296	3s	2026-12-10T21:07:40Z
+completed	failure	feat(RHLibs): expand to 8 verified modules (+GLn, GaloisCohomology/Ta…	Lean 4 CI (RHLibs)	main	push	48641855607	4s	2026-12-10T20:36:16Z
+=== 3. CHECK PYTHON ENGINE TESTS ===
+test_certified_interval_containment (__main__.TestCertifiedPrimeEngine.test_certified_interval_containment) ... ok
+test_certified_min_prime_gap_actually_contains_prime (__main__.TestCertifiedPrimeEngine.test_certified_min_prime_gap_actually_contains_prime) ... ok
+test_certified_pi_containment_up_to_1e20 (__main__.TestCertifiedPrimeEngine.test_certified_pi_containment_up_to_1e20) ... ok
+test_exact_sieve_matches_published (__main__.TestCertifiedPrimeEngine.test_exact_sieve_matches_published) ... ok
+test_ln_enclosure_monotone (__main__.TestCertifiedPrimeEngine.test_ln_enclosure_monotone) ... ok
+test_log_integral_additivity (__main__.TestCertifiedPrimeEngine.test_log_integral_additivity) ... ok
+test_series_matches_independent_darboux (__main__.TestCertifiedPrimeEngine.test_series_matches_independent_darboux) ... ok
+test_sqrt_enclosure_invariants (__main__.TestCertifiedPrimeEngine.test_sqrt_enclosure_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.747s
+
+OK
+=== 4. CHECK LAKE ON PATH & STRICT AXIOM GATE ===
+'RHCorollaries.riemannZeta_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.riemannZeta_ne_zero_of_pos_of_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.riemannZeta_ne_zero_of_re_ne_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.riemannZeta_eq_zero_imp_trivial_or_re_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.LFunction_ne_zero_of_pos_of_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.LFunction_ne_zero_of_re_ne_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.no_siegel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.no_real_zero_off_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.entireL_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.differentiableAt_logDeriv_entireL_of_half_lt_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.differentiableAt_logDeriv_riemannZeta_of_half_lt_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.differentiableAt_logDeriv_LFunction_of_half_lt_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.CertifiedPrimeBounds.tauCeti_dirichletGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.CertifiedPrimeBounds.tauCeti_zeroFreeRightOf_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.CertifiedPrimeBounds.tauCeti_dirichletGRH_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.CertifiedPrimeBounds.pi_sub_logIntegral_eq_theta_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.abs_primes_in_Icc_sub_logIntegral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.abs_primes_in_Icc_sub_logIntegral_lt_of_schoenfeld' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.CertifiedPrimeBounds.unconditional_psi_sub_theta_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.integral_inv_sqrt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.log_mul_cbrt_le_six_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.psi_sub_theta_le_fourteen_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.theta_sub_self_lt_of_schoenfeldPsi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.abs_theta_sub_self_le_of_psi_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.abs_theta_sub_self_lt_of_sharp_psi_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.abs_primeCounting_sub_logIntegral_le_of_theta_sqrt_log_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.abs_primeCounting_sub_logIntegral_le_of_schoenfeldTheta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.schoenfeldPi_of_sharp_theta_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.SchoenfeldTransfer.exists_prime_in_Icc_of_schoenfeld' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: Verified 29 declaration(s) in VerifyCorollaries.lean; only standard axioms ['Classical.choice', 'Quot.sound', 'propext'] used.

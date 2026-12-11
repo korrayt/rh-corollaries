@@ -1,0 +1,98 @@
+﻿=== P3a VERIFICATION LOG (2026-12-12 01:36:09 +03:00) ===
+Branch: feat/p3a-miller-rabin
+
+--- 1. lake build RHCorollaries ---
+✔ [29899/29905] Built RHCorollaries.SchoenfeldTransfer (15s)
+✔ [29901/29905] Built RHCorollaries.Basic (21s)
+✔ [29903/29905] Built RHCorollaries.CertifiedPrimeBounds (14s)
+Build completed successfully (29905 jobs).
+
+EXIT_CODE: 0
+
+--- 2. Strict Axiom Audit: VerifyMillerRabin.lean (5/5) ---
+'RHCorollaries.MillerRabin.isUnit_of_isStrongProbablePrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.MillerRabin.isStrongProbablePrime_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.MillerRabin.exists_proper_subgroup_containing_strongLiars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.MillerRabin.exists_nonprincipal_dirichletChar_eq_one_on_strongLiars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: Verified 5 declaration(s) in VerifyMillerRabin.lean; only standard axioms ['Classical.choice', 'Quot.sound', 'propext'] used.
+
+EXIT_CODE: 0
+
+--- 3. P0/P2 Certified Prime Engine Regression Tests ---
+python : test_certified_interval_containment (__main__.TestCertifiedPrimeEngine.test_certified_interval_containment) ..
+. ok
+At line:25 char:10
++ $t1Out = python tests/test_certified_engine.py 2>&1
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_certified_...ainment) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_certified_min_prime_gap_actually_contains_prime (__main__.TestCertifiedPrimeEngine.test_certified_min_prime_gap_ac
+tually_contains_prime) ... ok
+test_certified_pi_containment_up_to_1e20 (__main__.TestCertifiedPrimeEngine.test_certified_pi_containment_up_to_1e20) .
+.. ok
+test_exact_sieve_matches_published (__main__.TestCertifiedPrimeEngine.test_exact_sieve_matches_published) ... ok
+test_ln_enclosure_monotone (__main__.TestCertifiedPrimeEngine.test_ln_enclosure_monotone) ... ok
+test_log_integral_additivity (__main__.TestCertifiedPrimeEngine.test_log_integral_additivity) ... ok
+test_series_matches_independent_darboux (__main__.TestCertifiedPrimeEngine.test_series_matches_independent_darboux) ...
+ ok
+test_sqrt_enclosure_invariants (__main__.TestCertifiedPrimeEngine.test_sqrt_enclosure_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.966s
+
+OK
+
+EXIT_CODE: 0
+
+--- 4. P3a Deterministic Miller-Rabin Adversarial Tests ---
+python : test_bach_bound_outward_rounding (__main__.TestMillerRabinP3a.test_bach_bound_outward_rounding) ... ok
+At line:31 char:10
++ $t2Out = python tests/test_miller_rabin.py 2>&1
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_bach_bound...ounding) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_carmichael_numbers (__main__.TestMillerRabinP3a.test_carmichael_numbers) ... ok
+test_exhaustive_small_integers (__main__.TestMillerRabinP3a.test_exhaustive_small_integers) ... ok
+test_exp_and_ln_self_certification (__main__.TestMillerRabinP3a.test_exp_and_ln_self_certification) ... ok
+test_large_primes_and_large_composites (__main__.TestMillerRabinP3a.test_large_primes_and_large_composites) ... ok
+test_strong_pseudoprimes_to_consecutive_prime_bases (__main__.TestMillerRabinP3a.test_strong_pseudoprimes_to_consecutiv
+e_prime_bases) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.673s
+
+OK
+
+EXIT_CODE: 0
+
+--- 5. P3a Independent Benchmark ---
+=== P3a BENCHMARK: EXACT TRIAL DIVISION VS MILLER-RABIN (BACH + GRH) ===
+  [Small prime                       ] bits= 17 prime=True  MR=   1.939ms trial=   0.1118ms bases= 267/ 268 status=conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)
+  [Carmichael #1                     ] bits= 10 prime=False MR=   2.558ms trial=    0.003ms bases=   1/  81 status=unconditional_composite_witness
+  [Carmichael (large)                ] bits= 18 prime=False MR=   0.951ms trial=   0.0036ms bases=   1/ 291 status=unconditional_composite_witness
+  [Strong pseudoprime (bases 2..19)  ] bits= 62 prime=False MR=   5.622ms trial=     Nonems bases=  36/3662 status=unconditional_composite_witness
+  [Prime ~10^12                      ] bits= 40 prime=True  MR=  21.951ms trial=   68.188ms bases=1526/1527 status=conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)
+  [Semiprime ~10^12                  ] bits= 40 prime=False MR=   0.989ms trial=  56.2243ms bases=   1/1527 status=unconditional_composite_witness
+
+=== P3a BENCHMARK: LARGE BIT-WIDTH SCALING (EXACT WITNESS VS CONDITIONAL BACH) ===
+  [61-bit Mersenne prime (2^61 - 1)                ] bits= 61 prime=True  MR=  139.841ms bases=  3575/  3576 cat=CONDITIONAL_BACH_1990_PLUS_LEAN_GRH
+  [89-bit Mersenne prime (2^89 - 1)                ] bits= 89 prime=True  MR=  295.980ms bases=  7611/  7612 cat=CONDITIONAL_BACH_1990_PLUS_LEAN_GRH
+  [107-bit Mersenne prime (2^107 - 1)              ] bits=107 prime=True  MR=  449.956ms bases= 11001/ 11002 cat=CONDITIONAL_BACH_1990_PLUS_LEAN_GRH
+  [127-bit Mersenne prime (2^127 - 1)              ] bits=127 prime=True  MR= 1255.898ms bases= 15498/ 15499 cat=CONDITIONAL_BACH_1990_PLUS_LEAN_GRH
+  [128-bit strong-looking composite (M61 * M67-factor)] bits= 89 prime=False MR=    0.790ms bases=     1/  7532 cat=EXACT_COMPOSITE_WITNESS
+  [254-bit composite (M127^2)                      ] bits=254 prime=False MR=    0.911ms bases=     1/ 61994 cat=EXACT_COMPOSITE_WITNESS
+  [255-bit prime (2^255 - 19, Curve25519)          ] bits=255 prime=True  MR=15435.663ms bases= 62482/ 62483 cat=CONDITIONAL_BACH_1990_PLUS_LEAN_GRH
+  [521-bit Mersenne prime (2^521 - 1)              ] bits=521 prime=True  MR=303591.149ms bases=260829/260830 cat=CONDITIONAL_BACH_1990_PLUS_LEAN_GRH
+
+Saved JSON report -> E:\rh-corollaries-p3a\verification_logs\p3a_benchmark.json
+
+EXIT_CODE: 0

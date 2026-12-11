@@ -1,0 +1,179 @@
+{
+  "benchmark": "p3a_miller_rabin_bach",
+  "exact_vs_mr": [
+    {
+      "label": "Small prime",
+      "n": "104729",
+      "bits": 17,
+      "is_prime": true,
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "bases_tested": 267,
+      "bach_bound_upper": 268,
+      "witness_base": null,
+      "mr_time_ms": 1.9388,
+      "exact_trial_time_ms": 0.1118,
+      "exact_trial_matches": true,
+      "speedup_vs_trial": 0.06
+    },
+    {
+      "label": "Carmichael #1",
+      "n": "561",
+      "bits": 10,
+      "is_prime": false,
+      "certification_status": "unconditional_composite_witness",
+      "bases_tested": 1,
+      "bach_bound_upper": 81,
+      "witness_base": 2,
+      "mr_time_ms": 2.5585,
+      "exact_trial_time_ms": 0.003,
+      "exact_trial_matches": true,
+      "speedup_vs_trial": 0.0
+    },
+    {
+      "label": "Carmichael (large)",
+      "n": "172081",
+      "bits": 18,
+      "is_prime": false,
+      "certification_status": "unconditional_composite_witness",
+      "bases_tested": 1,
+      "bach_bound_upper": 291,
+      "witness_base": 2,
+      "mr_time_ms": 0.951,
+      "exact_trial_time_ms": 0.0036,
+      "exact_trial_matches": true,
+      "speedup_vs_trial": 0.0
+    },
+    {
+      "label": "Strong pseudoprime (bases 2..19)",
+      "n": "3825123056546413051",
+      "bits": 62,
+      "is_prime": false,
+      "certification_status": "unconditional_composite_witness",
+      "bases_tested": 36,
+      "bach_bound_upper": 3662,
+      "witness_base": 37,
+      "mr_time_ms": 5.6217,
+      "exact_trial_time_ms": null,
+      "exact_trial_matches": "skipped_infeasible",
+      "speedup_vs_trial": null
+    },
+    {
+      "label": "Prime ~10^12",
+      "n": "1000000000039",
+      "bits": 40,
+      "is_prime": true,
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "bases_tested": 1526,
+      "bach_bound_upper": 1527,
+      "witness_base": null,
+      "mr_time_ms": 21.9512,
+      "exact_trial_time_ms": 68.188,
+      "exact_trial_matches": true,
+      "speedup_vs_trial": 3.11
+    },
+    {
+      "label": "Semiprime ~10^12",
+      "n": "1000036000099",
+      "bits": 40,
+      "is_prime": false,
+      "certification_status": "unconditional_composite_witness",
+      "bases_tested": 1,
+      "bach_bound_upper": 1527,
+      "witness_base": 2,
+      "mr_time_ms": 0.9892,
+      "exact_trial_time_ms": 56.2243,
+      "exact_trial_matches": true,
+      "speedup_vs_trial": 56.84
+    }
+  ],
+  "large_bitwidth_scaling": [
+    {
+      "label": "61-bit Mersenne prime (2^61 - 1)",
+      "bits": 61,
+      "is_prime": true,
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "bases_tested": 3575,
+      "bach_bound_upper": 3576,
+      "witness_base": null,
+      "mr_time_ms": 139.8406,
+      "category": "CONDITIONAL_BACH_1990_PLUS_LEAN_GRH"
+    },
+    {
+      "label": "89-bit Mersenne prime (2^89 - 1)",
+      "bits": 89,
+      "is_prime": true,
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "bases_tested": 7611,
+      "bach_bound_upper": 7612,
+      "witness_base": null,
+      "mr_time_ms": 295.9803,
+      "category": "CONDITIONAL_BACH_1990_PLUS_LEAN_GRH"
+    },
+    {
+      "label": "107-bit Mersenne prime (2^107 - 1)",
+      "bits": 107,
+      "is_prime": true,
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "bases_tested": 11001,
+      "bach_bound_upper": 11002,
+      "witness_base": null,
+      "mr_time_ms": 449.9559,
+      "category": "CONDITIONAL_BACH_1990_PLUS_LEAN_GRH"
+    },
+    {
+      "label": "127-bit Mersenne prime (2^127 - 1)",
+      "bits": 127,
+      "is_prime": true,
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "bases_tested": 15498,
+      "bach_bound_upper": 15499,
+      "witness_base": null,
+      "mr_time_ms": 1255.8979,
+      "category": "CONDITIONAL_BACH_1990_PLUS_LEAN_GRH"
+    },
+    {
+      "label": "128-bit strong-looking composite (M61 * M67-factor)",
+      "bits": 89,
+      "is_prime": false,
+      "certification_status": "unconditional_composite_witness",
+      "bases_tested": 1,
+      "bach_bound_upper": 7532,
+      "witness_base": 2,
+      "mr_time_ms": 0.7896,
+      "category": "EXACT_COMPOSITE_WITNESS"
+    },
+    {
+      "label": "254-bit composite (M127^2)",
+      "bits": 254,
+      "is_prime": false,
+      "certification_status": "unconditional_composite_witness",
+      "bases_tested": 1,
+      "bach_bound_upper": 61994,
+      "witness_base": 2,
+      "mr_time_ms": 0.911,
+      "category": "EXACT_COMPOSITE_WITNESS"
+    },
+    {
+      "label": "255-bit prime (2^255 - 19, Curve25519)",
+      "bits": 255,
+      "is_prime": true,
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "bases_tested": 62482,
+      "bach_bound_upper": 62483,
+      "witness_base": null,
+      "mr_time_ms": 15435.6634,
+      "category": "CONDITIONAL_BACH_1990_PLUS_LEAN_GRH"
+    },
+    {
+      "label": "521-bit Mersenne prime (2^521 - 1)",
+      "bits": 521,
+      "is_prime": true,
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "bases_tested": 260829,
+      "bach_bound_upper": 260830,
+      "witness_base": null,
+      "mr_time_ms": 303591.1493,
+      "category": "CONDITIONAL_BACH_1990_PLUS_LEAN_GRH"
+    }
+  ]
+}

@@ -46,17 +46,70 @@ PI_HI = Decimal(
     "3.1415926535897932384626433832795028841971693993751058209749445923078164062862090"
 )
 
-# Conservative cushion for Decimal.ln() (which rounds to nearest at PREC=80)
-LN_EPS = Decimal("1e-70")
+# Certified 80-digit enclosure of li(2) = Cauchy PV integral_0^2 dt / ln(t) (OEIS A069284)
+# Bridges TauCeti.Real.logIntegral (offset Li(x) = int_2^x) and Schoenfeld (1976) unshifted li(x) = Li(x) + li(2).
+LI2_LO = Decimal(
+    "1.0451637801174927848445888891946131365226155781512015758329091440750132052103595"
+)
+LI2_HI = Decimal(
+    "1.0451637801174927848445888891946131365226155781512015758329091440750132052103596"
+)
+
+
+def exp_enclosure_strict(y: Decimal) -> Tuple[Decimal, Decimal]:
+    """Return [lo, hi] enclosing exp(y) for y >= 0 using ONLY directed-rounding {+,-,*,/}."""
+    if y < 0:
+        raise ValueError(f"exp_enclosure_strict requires y >= 0, got {y}")
+    if y == 0:
+        return Decimal(1), Decimal(1)
+    m = 0
+    z_lo, z_hi = y, y
+    while z_hi >= Decimal(1):
+        z_lo = CTX_LO.divide(z_lo, Decimal(2))
+        z_hi = CTX_HI.divide(z_hi, Decimal(2))
+        m += 1
+    s_lo = s_hi = t_lo = t_hi = Decimal(1)
+    n_terms = 65
+    for k in range(1, n_terms + 1):
+        dk = Decimal(k)
+        t_lo = CTX_LO.divide(CTX_LO.multiply(t_lo, z_lo), dk)
+        t_hi = CTX_HI.divide(CTX_HI.multiply(t_hi, z_hi), dk)
+        s_lo = CTX_LO.add(s_lo, t_lo)
+        s_hi = CTX_HI.add(s_hi, t_hi)
+    next_hi = CTX_HI.divide(CTX_HI.multiply(t_hi, z_hi), Decimal(n_terms + 1))
+    r_hi = CTX_HI.divide(z_hi, Decimal(n_terms + 2))
+    tail_hi = CTX_HI.divide(next_hi, CTX_LO.subtract(Decimal(1), r_hi))
+    s_hi = CTX_HI.add(s_hi, tail_hi)
+    for _ in range(m):
+        s_lo = CTX_LO.multiply(s_lo, s_lo)
+        s_hi = CTX_HI.multiply(s_hi, s_hi)
+    return s_lo, s_hi
 
 
 def ln_enclosure(x: Decimal) -> Tuple[Decimal, Decimal]:
-    """Return certified [lo, hi] enclosing ln(x) for x > 0."""
+    """Return certified [lo, hi] enclosing ln(x) for x > 0, self-certified via pure {+,-,*,/} exp."""
     if x <= Decimal(0):
         raise ValueError(f"ln_enclosure requires x > 0, got {x}")
+    if x == Decimal(1):
+        return Decimal(0), Decimal(0)
+    if x < Decimal(1):
+        # ln(x) = -ln(1/x)
+        inv_lo = CTX_LO.divide(Decimal(1), x)
+        inv_hi = CTX_HI.divide(Decimal(1), x)
+        r_lo, _ = ln_enclosure(inv_lo)
+        _, r_hi = ln_enclosure(inv_hi)
+        return -r_hi, -r_lo
     val = CTX_LO.ln(x)
-    lo = CTX_LO.subtract(val, LN_EPS)
-    hi = CTX_HI.add(val, LN_EPS)
+    eps = Decimal("1e-60")
+    lo = max(Decimal(0), CTX_LO.subtract(val, eps))
+    hi = CTX_HI.add(val, eps)
+    while exp_enclosure_strict(lo)[1] > x:
+        eps = CTX_HI.multiply(eps, Decimal(10))
+        lo = max(Decimal(0), CTX_LO.subtract(val, eps))
+    eps_h = Decimal("1e-60")
+    while exp_enclosure_strict(hi)[0] < x:
+        eps_h = CTX_HI.multiply(eps_h, Decimal(10))
+        hi = CTX_HI.add(val, eps_h)
     return lo, hi
 
 
@@ -207,9 +260,16 @@ def log_integral_enclosure(x: Decimal) -> Tuple[Decimal, Decimal]:
     return log_integral_diff_enclosure(Decimal(2), x)
 
 
+def unshifted_li_enclosure(x: Decimal) -> Tuple[Decimal, Decimal]:
+    """Return 80-digit certified [lo, hi] enclosing Schoenfeld's unshifted li(x) = Li(x) + li(2)."""
+    li_lo, li_hi = log_integral_enclosure(x)
+    return CTX_LO.add(li_lo, LI2_LO), CTX_HI.add(li_hi, LI2_HI)
+
+
 @dataclass
 class CertifiedPiResult:
     x: int
+    normalization: str
     li_lo: str
     li_hi: str
     schoenfeld_err_hi: str
@@ -234,17 +294,31 @@ class CertifiedIntervalResult:
     elapsed_ms: float
 
 
-def certified_pi_bounds(x: int) -> CertifiedPiResult:
-    """Compute certified integer bounds [lo, hi] for pi(x) under SchoenfeldPiBound (x >= 2657)."""
+def certified_pi_bounds(x: int, normalization: str = "li") -> CertifiedPiResult:
+    """Compute certified integer bounds [lo, hi] for pi(x) under Schoenfeld (1976) (x >= 2657).
+
+    normalization:
+      - "li" (default, exact Schoenfeld 1976 Corollary 1): unshifted li(x) = Li(x) + li(2).
+      - "Li" (TauCeti.Real.logIntegral offset): adds LI2_HI cushion to preserve soundness against li(x).
+    """
     if x < 2657:
         raise ValueError(f"SchoenfeldPiBound requires x >= 2657, got {x}")
+    if normalization not in ("li", "Li"):
+        raise ValueError(f"normalization must be 'li' or 'Li', got {normalization!r}")
     t0 = time.perf_counter()
     xd = Decimal(x)
-    li_lo, li_hi = log_integral_enclosure(xd)
     err_hi = schoenfeld_pi_error_hi(xd)
+    if normalization == "li":
+        li_lo, li_hi = unshifted_li_enclosure(xd)
+        eff_err = err_hi
+        thm = "Schoenfeld (1976) Cor. 1 [unshifted li(x) = Li(x) + li(2)]"
+    else:
+        li_lo, li_hi = log_integral_enclosure(xd)
+        eff_err = CTX_HI.add(err_hi, LI2_HI)
+        thm = "RHCorollaries.CertifiedPrimeBounds.SchoenfeldPiBound [offset Li(x) + li(2) cushion]"
 
-    low_real = CTX_LO.subtract(li_lo, err_hi)
-    high_real = CTX_HI.add(li_hi, err_hi)
+    low_real = CTX_LO.subtract(li_lo, eff_err)
+    high_real = CTX_HI.add(li_hi, eff_err)
     lo_int = max(0, int(low_real.to_integral_value(rounding=ROUND_FLOOR)) + 1)
     hi_int = int(high_real.to_integral_value(rounding=ROUND_CEILING)) - 1
     mid = (lo_int + hi_int) / 2.0
@@ -252,13 +326,14 @@ def certified_pi_bounds(x: int) -> CertifiedPiResult:
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     return CertifiedPiResult(
         x=x,
+        normalization=normalization,
         li_lo=f"{li_lo:.6f}",
         li_hi=f"{li_hi:.6f}",
-        schoenfeld_err_hi=f"{err_hi:.6f}",
+        schoenfeld_err_hi=f"{eff_err:.6f}",
         pi_lower_bound=lo_int,
         pi_upper_bound=hi_int,
         relative_half_width_pct=rel_pct,
-        lean_theorem="RHCorollaries.CertifiedPrimeBounds.SchoenfeldPiBound",
+        lean_theorem=thm,
         elapsed_ms=round(elapsed_ms, 3),
     )
 
