@@ -7,3 +7,5 @@
 lake-manifest.json
 __pycache__/
 *.pyc
+
+*.egg-info/
