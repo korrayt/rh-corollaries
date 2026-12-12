@@ -86,6 +86,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p_mr = sub.add_parser("is-prime", help="Deterministic Miller-Rabin (Bach 1990 + Lean GRH)")
     p_mr.add_argument("n", type=int)
+    p_mr.add_argument(
+        "--prime-bases",
+        action="store_true",
+        help="Use Lean-verified prime-base subgroup reduction (~10x speedup)",
+    )
 
     p_apc = sub.add_parser("ap-count", help="Certified enclosure for pi(x; q, a)")
     p_apc.add_argument("q", type=int)
@@ -114,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
         res_gap = certified_min_prime_gap(args.x)
         out = asdict(res_gap) if hasattr(res_gap, "__dataclass_fields__") else res_gap
     elif args.cmd == "is-prime":
-        out = asdict(is_prime_miller_rabin_bach(args.n))
+        out = asdict(is_prime_miller_rabin_bach(args.n, prime_bases_only=args.prime_bases))
     elif args.cmd == "ap-count":
         out = asdict(certified_primes_in_ap_count(args.q, args.a, args.x))
     elif args.cmd == "ap-interval":

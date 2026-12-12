@@ -84,6 +84,18 @@ theorem prime_iff_isStrongProbablePrime_of_bach_unconditional_grh
   RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach hBach hn hodd
     (fun χ ↦ tauCeti_dirichletGRH χ)
 
+/-- **P3a Prime-Base Optimization Unconditional GRH Bridge:**
+Unconditionally discharges `DirichletGRH` for the Lean-verified prime-base reduction
+(`prime_iff_isStrongProbablePrime_of_bach_prime_bases`). -/
+theorem prime_iff_isStrongProbablePrime_of_bach_prime_bases_unconditional_grh
+    (hBach : RHCorollaries.MillerRabin.BachLeastNonResidueBound)
+    {n : ℕ} [NeZero n] (hn : 3 ≤ n) (hodd : Odd n) :
+    n.Prime ↔
+      ∀ p : ℕ, p.Prime → p < n → (p : ℝ) < 2 * (Real.log n) ^ 2 →
+        RHCorollaries.MillerRabin.IsStrongProbablePrime n p :=
+  RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases hBach hn hodd
+    (fun χ ↦ tauCeti_dirichletGRH χ)
+
 /-- **P3b Unconditional GRH Analytic Continuation for Primes in Arithmetic Progressions:**
 For every modulus `q ≥ 1` and every residue class `a : ZMod q`, Mathlib's auxiliary function
 `ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux a` is unconditionally continuous on

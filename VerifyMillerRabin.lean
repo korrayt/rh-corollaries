@@ -6,3 +6,4 @@ import RHCorollaries.MillerRabin
 #print axioms RHCorollaries.MillerRabin.exists_proper_subgroup_containing_strongLiars
 #print axioms RHCorollaries.MillerRabin.exists_nonprincipal_dirichletChar_eq_one_on_strongLiars
 #print axioms RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach
+#print axioms RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases

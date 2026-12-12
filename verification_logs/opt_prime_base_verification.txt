@@ -1,0 +1,33 @@
+=== OPT PRIME-BASE MILLER-RABIN VERIFICATION (2026-12-12 03:27:10 +03:00) ===
+Branch: feat/opt-prime-base-mr
+
+--- 1. lake build RHCorollaries.MillerRabin ---
+✔ [8295/8296] Built RHCorollaries.MillerRabin (3.5s)
+Build completed successfully (8296 jobs).
+
+EXIT_CODE: 0
+
+--- 2. Strict Axiom Audit: VerifyMillerRabin.lean (6/6) ---
+'RHCorollaries.MillerRabin.isUnit_of_isStrongProbablePrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.MillerRabin.isStrongProbablePrime_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHCorollaries.MillerRabin.exists_proper_subgroup_containing_strongLiars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.MillerRabin.exists_nonprincipal_dirichletChar_eq_one_on_strongLiars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: Verified 6 declaration(s) in VerifyMillerRabin.lean; only standard axioms ['Classical.choice', 'Quot.sound', 'propext'] used.
+
+EXIT_CODE: 0
+
+--- 3. lake build RHCorollaries ---
+✔ [29905/29907] Built RHCorollaries.CertifiedPrimeBounds (244s)
+Build completed successfully (29907 jobs).
+
+EXIT_CODE: 0

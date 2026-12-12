@@ -1,0 +1,57 @@
+{
+  "benchmark": "prime_base_ab",
+  "rows": [
+    {
+      "label": "61-bit Mersenne (2^61 - 1)",
+      "bits": 61,
+      "full_bases": 3575,
+      "prime_bases": 500,
+      "base_reduction_factor": 7.15,
+      "full_ms": 58.622,
+      "prime_bases_ms": 8.83,
+      "measured_speedup": 6.64,
+      "baseline_source": "live_same_run",
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "lean_foundation": "RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases"
+    },
+    {
+      "label": "127-bit Mersenne (2^127 - 1)",
+      "bits": 127,
+      "full_bases": 15498,
+      "prime_bases": 1810,
+      "base_reduction_factor": 8.56,
+      "full_ms": 525.187,
+      "prime_bases_ms": 62.304,
+      "measured_speedup": 8.43,
+      "baseline_source": "live_same_run",
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "lean_foundation": "RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases"
+    },
+    {
+      "label": "255-bit Curve25519 (2^255 - 19)",
+      "bits": 255,
+      "full_bases": 62482,
+      "prime_bases": 6274,
+      "base_reduction_factor": 9.96,
+      "full_ms": 7444.009,
+      "prime_bases_ms": 741.71,
+      "measured_speedup": 10.04,
+      "baseline_source": "live_same_run",
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "lean_foundation": "RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases"
+    },
+    {
+      "label": "521-bit Mersenne (2^521 - 1)",
+      "bits": 521,
+      "full_bases": 260829,
+      "prime_bases": 22899,
+      "base_reduction_factor": 11.39,
+      "full_ms": 303591.149,
+      "prime_bases_ms": 13112.646,
+      "measured_speedup": 23.15,
+      "baseline_source": "baseline_from_p3a_benchmark_json",
+      "certification_status": "conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
+      "lean_foundation": "RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases"
+    }
+  ]
+}

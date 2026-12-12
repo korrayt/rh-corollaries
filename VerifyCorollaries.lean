@@ -42,11 +42,13 @@ import RHCorollaries.ArithmeticProgressions
 -- P0 Audit Bridge & P3a Deterministic Miller-Rabin (7)
 #print axioms RHCorollaries.CertifiedPrimeBounds.abs_pi_sub_offset_Li_lt_of_unshifted_li_bound
 #print axioms RHCorollaries.CertifiedPrimeBounds.prime_iff_isStrongProbablePrime_of_bach_unconditional_grh
+#print axioms RHCorollaries.CertifiedPrimeBounds.prime_iff_isStrongProbablePrime_of_bach_prime_bases_unconditional_grh
 #print axioms RHCorollaries.MillerRabin.isUnit_of_isStrongProbablePrime
 #print axioms RHCorollaries.MillerRabin.isStrongProbablePrime_of_prime
 #print axioms RHCorollaries.MillerRabin.exists_proper_subgroup_containing_strongLiars
 #print axioms RHCorollaries.MillerRabin.exists_nonprincipal_dirichletChar_eq_one_on_strongLiars
 #print axioms RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach
+#print axioms RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases
 
 -- P3b: Primes in Arithmetic Progressions, GRH Analytic Continuation & NTT Primes (9)
 #print axioms RHCorollaries.CertifiedPrimeBounds.continuousOn_LFunctionResidueClassAux_of_half_lt_re

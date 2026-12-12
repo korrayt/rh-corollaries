@@ -476,4 +476,56 @@ theorem prime_iff_isStrongProbablePrime_of_bach
     obtain ⟨a, ha1, han, habound, hχa⟩ := hBach n hn χ hχ_ne (hGRH χ)
     exact hχa (hχ_liars a (hall a ha1 han habound))
 
+/-- Multiplicativity helper: if a Dirichlet character `χ` evaluates to `1` on every prime divisor
+of `m ≥ 1`, then `χ m = 1`. -/
+private theorem dirichletChar_eq_one_of_forall_prime_dvd {n : ℕ} (χ : DirichletCharacter ℂ n) :
+    ∀ m : ℕ, 1 ≤ m → (∀ p : ℕ, p.Prime → p ∣ m → χ p = 1) → χ m = 1 := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | ind m ih =>
+    intro hm hprimes
+    by_cases hm1 : m = 1
+    · subst hm1
+      simp
+    · have hm2 : 2 ≤ m := by omega
+      let p := m.minFac
+      have hp : p.Prime := Nat.minFac_prime (by omega)
+      have hdvd : p ∣ m := Nat.minFac_dvd m
+      have hdiv_lt : m / p < m := Nat.div_lt_self (by omega) hp.one_lt
+      have hdiv_pos : 1 ≤ m / p := Nat.div_pos (Nat.le_of_dvd (by omega) hdvd) hp.pos
+      have hmul : p * (m / p) = m := Nat.mul_div_cancel' hdvd
+      have hχp : χ p = 1 := hprimes p hp hdvd
+      have hχdiv : χ (m / p) = 1 := ih (m / p) hdiv_lt hdiv_pos fun q hq hqdvd ↦
+        hprimes q hq (dvd_trans hqdvd (Nat.div_dvd_of_dvd hdvd))
+      rw [← hmul, Nat.cast_mul, map_mul, hχp, hχdiv, one_mul]
+
+/-- **Prime-Base Subgroup Reduction for Deterministic Miller–Rabin (Lean-Verified Speedup):**
+Because every non-principal Dirichlet character `χ mod n` is completely multiplicative, testing
+only **prime bases** `p < min(n, 2 (ln n)²)` is mathematically equivalent to testing all integer
+bases `1 ≤ a < min(n, 2 (ln n)²)` under Bach (1990) Theorem 2 + Dirichlet GRH — reducing the
+base count by a factor of `~ ln(2 (ln n)²)` (`~11.4x` at 521 bits) with zero loss of rigor. -/
+theorem prime_iff_isStrongProbablePrime_of_bach_prime_bases
+    (hBach : BachLeastNonResidueBound)
+    {n : ℕ} [NeZero n] (hn : 3 ≤ n) (hodd : Odd n)
+    (hGRH : ∀ χ : DirichletCharacter ℂ n, TauCeti.DirichletGRH χ) :
+    n.Prime ↔
+      ∀ p : ℕ, p.Prime → p < n → (p : ℝ) < 2 * (Real.log n) ^ 2 →
+        IsStrongProbablePrime n p := by
+  refine ⟨fun hp p hp_prime hpn _ ↦ ?_, fun hall ↦ ?_⟩
+  · refine isStrongProbablePrime_of_prime hp ?_
+    intro hdvd
+    have := Nat.le_of_dvd hp_prime.pos hdvd
+    omega
+  · by_contra hcomp
+    obtain ⟨χ, hχ_ne, hχ_liars⟩ :=
+      exists_nonprincipal_dirichletChar_eq_one_on_strongLiars hn hodd hcomp
+    obtain ⟨a, ha1, han, habound, hχa⟩ := hBach n hn χ hχ_ne (hGRH χ)
+    have hχa1 : χ a = 1 := dirichletChar_eq_one_of_forall_prime_dvd χ a ha1 fun p hp hdvd ↦ by
+      have hpa : p ≤ a := Nat.le_of_dvd (by omega) hdvd
+      have hpn : p < n := lt_of_le_of_lt hpa han
+      have hpbound : (p : ℝ) < 2 * (Real.log n) ^ 2 :=
+        lt_of_le_of_lt (by exact_mod_cast hpa) habound
+      exact hχ_liars p (hall p hp hpn hpbound)
+    exact hχa hχa1
+
 end RHCorollaries.MillerRabin

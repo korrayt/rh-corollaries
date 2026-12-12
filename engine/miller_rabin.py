@@ -139,8 +139,26 @@ class MillerRabinResult:
     elapsed_ms: float
 
 
-def is_prime_miller_rabin_bach(n: int) -> MillerRabinResult:
-    """Deterministic Miller-Rabin primality test using Bach (1990) Theorem 2 outward bound."""
+def _primes_up_to(limit: int) -> list[int]:
+    """Exact Sieve of Eratosthenes returning all primes <= limit."""
+    if limit < 2:
+        return []
+    sieve = bytearray(b"\x01") * (limit + 1)
+    sieve[0] = sieve[1] = 0
+    for i in range(2, math.isqrt(limit) + 1):
+        if sieve[i]:
+            sieve[i * i : limit + 1 : i] = b"\x00" * ((limit - i * i) // i + 1)
+    return [p for p in range(2, limit + 1) if sieve[p]]
+
+
+def is_prime_miller_rabin_bach(n: int, prime_bases_only: bool = False) -> MillerRabinResult:
+    """
+    Deterministic Miller-Rabin primality test using Bach (1990) Theorem 2 outward bound.
+
+    When `prime_bases_only=True`, tests only prime bases p <= min(n - 1, bach_bound_hi(n)),
+    which is proved mathematically equivalent in Lean 4 by
+    `RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases`.
+    """
     t0 = time.perf_counter()
     if n < 2:
         return MillerRabinResult(
@@ -181,8 +199,9 @@ def is_prime_miller_rabin_bach(n: int) -> MillerRabinResult:
 
     bound = bach_bound_hi(n)
     limit = min(n - 1, bound)
+    bases = _primes_up_to(limit) if prime_bases_only else range(2, limit + 1)
     tested = 0
-    for a in range(2, limit + 1):
+    for a in bases:
         tested += 1
         if not is_strong_probable_prime(n, a):
             return MillerRabinResult(
@@ -197,6 +216,11 @@ def is_prime_miller_rabin_bach(n: int) -> MillerRabinResult:
                 elapsed_ms=round((time.perf_counter() - t0) * 1000.0, 3),
             )
 
+    lean_ref = (
+        "RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach_prime_bases"
+        if prime_bases_only
+        else "RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach"
+    )
     return MillerRabinResult(
         n=n,
         is_prime=True,
@@ -205,7 +229,7 @@ def is_prime_miller_rabin_bach(n: int) -> MillerRabinResult:
         bach_bound_upper=bound,
         max_base_checked=limit,
         certification_status="conditional_on_Bach_1990_Thm2_constant_2 (Dirichlet GRH discharged in Lean)",
-        lean_foundation="RHCorollaries.MillerRabin.prime_iff_isStrongProbablePrime_of_bach",
+        lean_foundation=lean_ref,
         elapsed_ms=round((time.perf_counter() - t0) * 1000.0, 3),
     )
 

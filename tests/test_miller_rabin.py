@@ -115,6 +115,22 @@ class TestMillerRabinP3a(unittest.TestCase):
             self.assertFalse(res.is_prime, f"Large composite {comp} falsely passed!")
             self.assertIsNotNone(res.witness)
 
+    def test_prime_base_reduction_equivalence(self):
+        # Verify exact agreement with full integer-base mode across primes, Carmichael numbers,
+        # strong pseudoprimes (up to 318665857834031151167461), and 127-bit Mersenne prime
+        samples = [
+            0, 1, 2, 3, 4, 9, 15, 561, 1105, 1729, 104729,
+            3825123056546413051, 318665857834031151167461,
+            (1 << 61) - 1, (1 << 127) - 1, ((1 << 61) - 1) ** 2,
+        ]
+        for n in samples:
+            full_res = is_prime_miller_rabin_bach(n, prime_bases_only=False)
+            pb_res = is_prime_miller_rabin_bach(n, prime_bases_only=True)
+            self.assertEqual(full_res.is_prime, pb_res.is_prime, f"Disagreement on {n}")
+            if pb_res.is_prime and n >= 1000:
+                self.assertLess(pb_res.bases_tested, full_res.bases_tested)
+                self.assertIn("prime_bases", pb_res.lean_foundation)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
